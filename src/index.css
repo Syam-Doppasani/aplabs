@@ -1,0 +1,467 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-accent: #39FF14;
+  --color-accent-text: #72FF59;
+  --color-accent-soft: #85FF6E;
+  --color-ink-primary: #F8FAF8;
+  --color-ink-body: #D2D8D5;
+  --color-ink-secondary: #A5B0AA;
+  --color-ink-muted: #7B8580;
+  --color-surface-0: #050607;
+  --color-surface-1: #0C0E10;
+  --color-surface-2: #131619;
+  --ease-weighted: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #050607;
+    color: #F8FAF8;
+    font-style: normal;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  * {
+    font-style: normal;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    color: #F8FAF8;
+  }
+
+  p, li {
+    text-wrap: pretty;
+  }
+}
+
+/* 3-Font Typographic System: Space Grotesk (Display) • Geist (UI/Body) • JetBrains Mono (CAD Telemetry) */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.heading-1 {
+  font-family: var(--font-display);
+  @apply text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-[-0.032em] leading-[1.03];
+}
+.heading-2 {
+  font-family: var(--font-display);
+  @apply text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-[-0.028em] leading-[1.08];
+}
+.heading-3 {
+  font-family: var(--font-display);
+  @apply text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-[-0.022em] leading-[1.14];
+}
+.heading-4 {
+  font-family: var(--font-display);
+  @apply text-xl sm:text-2xl lg:text-3xl font-semibold tracking-[-0.018em] leading-[1.2];
+}
+.heading-5 {
+  font-family: var(--font-display);
+  @apply text-lg sm:text-xl lg:text-2xl font-semibold tracking-[-0.014em] leading-[1.25];
+}
+.heading-6 {
+  font-family: var(--font-display);
+  @apply text-base sm:text-lg lg:text-xl font-semibold tracking-[-0.01em] leading-[1.3];
+}
+
+.title-1 {
+  font-family: var(--font-sans);
+  @apply text-xl font-medium tracking-[-0.015em] leading-[1.35];
+}
+.title-2 {
+  font-family: var(--font-sans);
+  @apply text-lg font-medium tracking-[-0.012em] leading-[1.4];
+}
+.title-3 {
+  font-family: var(--font-sans);
+  @apply text-base font-medium tracking-[-0.008em] leading-[1.45];
+}
+.title-4 {
+  font-family: var(--font-sans);
+  @apply text-sm font-medium tracking-normal leading-[1.4];
+}
+.title-5 {
+  font-family: var(--font-sans);
+  @apply text-xs font-medium tracking-[0.02em] leading-[1.35];
+}
+
+.body-1 {
+  font-family: var(--font-sans);
+  @apply text-base font-semibold leading-[1.6];
+}
+.body-2 {
+  font-family: var(--font-sans);
+  @apply text-base font-medium leading-[1.6];
+}
+.body-3 {
+  font-family: var(--font-sans);
+  @apply text-base font-normal leading-[1.7];
+}
+.body-4 {
+  font-family: var(--font-sans);
+  @apply text-sm font-semibold leading-[1.58];
+}
+.body-5 {
+  font-family: var(--font-sans);
+  @apply text-sm font-medium leading-[1.58];
+}
+.body-6 {
+  font-family: var(--font-sans);
+  @apply text-sm font-normal leading-[1.64];
+}
+
+.button-lg {
+  font-family: var(--font-sans);
+  @apply text-base sm:text-lg font-medium tracking-[-0.01em];
+}
+.button-md {
+  font-family: var(--font-sans);
+  @apply text-sm sm:text-base font-medium tracking-[-0.005em];
+}
+.button-sm {
+  font-family: var(--font-sans);
+  @apply text-sm font-medium tracking-normal;
+}
+.button-xsm {
+  font-family: var(--font-sans);
+  @apply text-xs font-medium tracking-[0.01em];
+}
+
+.caption-1 {
+  font-family: var(--font-sans);
+  @apply text-sm font-medium leading-[1.45];
+}
+.caption-2 {
+  font-family: var(--font-sans);
+  @apply text-sm font-normal leading-[1.58];
+}
+.caption-3 {
+  font-family: var(--font-mono);
+  @apply text-xs font-medium tracking-[0.08em] leading-[1.35];
+}
+.caption-4 {
+  font-family: var(--font-sans);
+  @apply text-xs font-medium tracking-[0.02em] leading-[1.35];
+}
+.caption-5 {
+  font-family: var(--font-sans);
+  @apply text-xs font-normal tracking-[0.01em] leading-[1.35];
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Brushed platinum headline gradient */
+.hero-heading-gradient {
+  background: linear-gradient(105deg, #F8FAF8 18%, #C4CBC7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Motion primitives & Apple liquid spring physics */
+.ease-weighted {
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.view-enter {
+  animation: viewFadeSlide 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes viewFadeSlide {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.btn-interactive {
+  --bx: 0px;
+  --by: 0px;
+  --bsx: 1;
+  --bsy: 1;
+  --mx: 50%;
+  --my: 14%;
+  position: relative;
+  overflow: hidden;
+  transform: translate3d(var(--bx), var(--by), 0) scale(var(--bsx), var(--bsy));
+  transition: transform 460ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    background-color 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-image 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.btn-interactive:active {
+  transition-duration: 95ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer components {
+  /* Apple Liquid Glass Navbar Capsule — Dual Rim Lit (Top-Left Platinum + Bottom-Right Neon Green) */
+  .nav-glass {
+    --mx: 50%;
+    --my: 0%;
+    background-color: rgba(11, 13, 15, 0.68);
+    background-image: radial-gradient(
+        260px circle at var(--mx) var(--my),
+        rgba(255, 255, 255, 0.16) 0%,
+        rgba(57, 255, 20, 0.08) 45%,
+        transparent 75%
+      ),
+      linear-gradient(
+        135deg,
+        rgba(245, 247, 245, 0.11) 0%,
+        rgba(12, 14, 16, 0.12) 48%,
+        rgba(57, 255, 20, 0.09) 100%
+      );
+    backdrop-filter: blur(28px) saturate(185%);
+    -webkit-backdrop-filter: blur(28px) saturate(185%);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: inset 1.5px 1.5px 0 rgba(245, 247, 245, 0.28),
+      inset -1.5px -1.5px 0 rgba(57, 255, 20, 0.28),
+      inset 16px 12px 32px -20px rgba(210, 214, 220, 0.18),
+      inset -16px -12px 32px -18px rgba(57, 255, 20, 0.18),
+      -4px -4px 20px -12px rgba(210, 214, 220, 0.14),
+      6px 14px 36px rgba(0, 0, 0, 0.62),
+      6px 6px 24px -10px rgba(57, 255, 20, 0.18);
+  }
+
+  /* Elevated Smoked Carbon Surface Card with Dual Rim Lighting */
+  .surface-card {
+    background-color: rgba(12, 14, 16, 0.88);
+    background-image: linear-gradient(
+      135deg,
+      rgba(245, 247, 245, 0.045) 0%,
+      transparent 42%,
+      transparent 62%,
+      rgba(57, 255, 20, 0.055) 100%
+    );
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: inset 1px 1px 0 rgba(245, 247, 245, 0.18),
+      inset -1px -1px 0 rgba(57, 255, 20, 0.22),
+      inset 14px 14px 30px -22px rgba(210, 214, 220, 0.14),
+      inset -14px -14px 34px -20px rgba(57, 255, 20, 0.16),
+      -4px -4px 22px -14px rgba(210, 214, 220, 0.1),
+      8px 16px 36px rgba(0, 0, 0, 0.56),
+      6px 6px 26px -14px rgba(57, 255, 20, 0.14);
+    transition: border-color 300ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 360ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .surface-card:hover {
+    box-shadow: inset 1px 1px 0 rgba(245, 247, 245, 0.25),
+      inset -1px -1px 0 rgba(57, 255, 20, 0.34),
+      inset 16px 16px 34px -22px rgba(210, 214, 220, 0.18),
+      inset -16px -16px 38px -20px rgba(57, 255, 20, 0.22),
+      -6px -6px 26px -14px rgba(210, 214, 220, 0.14),
+      10px 18px 40px rgba(0, 0, 0, 0.62),
+      8px 8px 30px -12px rgba(57, 255, 20, 0.2);
+  }
+
+  /* Nested Dual Rim Panel (modals, inputs, secondary containers) */
+  .dual-rim-sub {
+    background-color: rgba(19, 22, 25, 0.88);
+    background-image: linear-gradient(
+      135deg,
+      rgba(245, 247, 245, 0.035) 0%,
+      transparent 48%,
+      rgba(57, 255, 20, 0.04) 100%
+    );
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: inset 1px 1px 0 rgba(245, 247, 245, 0.14),
+      inset -1px -1px 0 rgba(57, 255, 20, 0.18),
+      inset -10px -10px 24px -18px rgba(57, 255, 20, 0.12);
+  }
+
+  /* Primary Neon Green Water-Droplet Glass Button with Dual Rim */
+  .btn-glass-lime {
+    background-color: rgba(57, 255, 20, 0.16);
+    background-image: radial-gradient(
+        115px circle at var(--mx, 50%) var(--my, 15%),
+        rgba(255, 255, 255, 0.46) 0%,
+        rgba(133, 255, 110, 0.22) 44%,
+        transparent 76%
+      ),
+      linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.26) 0%,
+        rgba(57, 255, 20, 0.12) 52%,
+        rgba(24, 150, 10, 0.3) 100%
+      );
+    backdrop-filter: blur(18px) saturate(185%);
+    -webkit-backdrop-filter: blur(18px) saturate(185%);
+    border: 1px solid rgba(133, 255, 110, 0.54);
+    color: #F3FFF0;
+    box-shadow: inset 1.5px 1.5px 1.5px rgba(255, 255, 255, 0.62),
+      inset -1.5px -3.5px 10px rgba(57, 255, 20, 0.42),
+      inset 0 0 14px rgba(57, 255, 20, 0.16),
+      -3px -3px 14px rgba(245, 247, 245, 0.1),
+      4px 8px 24px rgba(0, 0, 0, 0.5),
+      4px 4px 18px rgba(57, 255, 20, 0.22);
+  }
+
+  .btn-glass-lime:hover {
+    background-color: rgba(57, 255, 20, 0.26);
+    border-color: rgba(170, 255, 153, 0.84);
+    color: #FFFFFF;
+    box-shadow: inset 2px 2px 2px rgba(255, 255, 255, 0.72),
+      inset -2px -5px 14px rgba(57, 255, 20, 0.54),
+      inset 0 0 18px rgba(57, 255, 20, 0.28),
+      -4px -4px 18px rgba(245, 247, 245, 0.16),
+      6px 12px 30px rgba(0, 0, 0, 0.56),
+      6px 6px 24px rgba(57, 255, 20, 0.32);
+  }
+
+  /* Active Neon Green Liquid Glass Droplet Pill with Dual Rim */
+  .btn-glass-lime-active {
+    background-color: rgba(57, 255, 20, 0.22);
+    background-image: radial-gradient(
+        115px circle at var(--mx, 50%) var(--my, 15%),
+        rgba(255, 255, 255, 0.48) 0%,
+        rgba(133, 255, 110, 0.24) 45%,
+        transparent 78%
+      ),
+      linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.26) 0%,
+        rgba(57, 255, 20, 0.16) 55%,
+        rgba(22, 140, 10, 0.3) 100%
+      );
+    backdrop-filter: blur(20px) saturate(190%);
+    -webkit-backdrop-filter: blur(20px) saturate(190%);
+    border: 1px solid rgba(155, 255, 136, 0.72);
+    color: #FFFFFF;
+    box-shadow: inset 1.5px 1.5px 1.5px rgba(255, 255, 255, 0.66),
+      inset -1.5px -3px 10px rgba(57, 255, 20, 0.44),
+      -3px -3px 12px rgba(245, 247, 245, 0.1),
+      0 6px 20px rgba(0, 0, 0, 0.44),
+      3px 3px 20px rgba(57, 255, 20, 0.26);
+  }
+
+  /* Subtle Secondary Neon Green Water-Bubble Glass Button with Dual Rim */
+  .btn-glass-lime-subtle {
+    background-color: rgba(57, 255, 20, 0.05);
+    background-image: radial-gradient(
+        110px circle at var(--mx, 50%) var(--my, 15%),
+        rgba(255, 255, 255, 0.24) 0%,
+        rgba(57, 255, 20, 0.1) 45%,
+        transparent 76%
+      ),
+      linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.12) 0%,
+        rgba(57, 255, 20, 0.025) 55%,
+        rgba(57, 255, 20, 0.1) 100%
+      );
+    backdrop-filter: blur(16px) saturate(165%);
+    -webkit-backdrop-filter: blur(16px) saturate(165%);
+    border: 1px solid rgba(133, 255, 110, 0.24);
+    color: #D2D8D2;
+    box-shadow: inset 1px 1px 1px rgba(255, 255, 255, 0.3),
+      inset -1px -2px 8px rgba(57, 255, 20, 0.16),
+      -2px -2px 10px rgba(245, 247, 245, 0.06),
+      0 6px 18px rgba(0, 0, 0, 0.38);
+  }
+
+  .btn-glass-lime-subtle:hover {
+    background-color: rgba(57, 255, 20, 0.14);
+    border-color: rgba(155, 255, 136, 0.56);
+    color: #FFFFFF;
+    box-shadow: inset 1.5px 1.5px 1.5px rgba(255, 255, 255, 0.48),
+      inset -1.5px -3.5px 10px rgba(57, 255, 20, 0.28),
+      -3px -3px 14px rgba(245, 247, 245, 0.1),
+      0 8px 24px rgba(0, 0, 0, 0.44),
+      3px 3px 16px rgba(57, 255, 20, 0.2);
+  }
+}
+
+.reveal-section {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition: opacity 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-section[data-visible="true"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .view-enter {
+    animation: none;
+  }
+  .reveal-section {
+    transform: none;
+    transition: opacity 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .btn-interactive {
+    transform: none !important;
+    transition: background-color 220ms ease, border-color 220ms ease,
+      color 220ms ease, opacity 220ms ease;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .nav-glass,
+  .btn-glass-lime,
+  .btn-glass-lime-active,
+  .btn-glass-lime-subtle {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .nav-glass {
+    background-color: #0C0E10;
+  }
+  .btn-glass-lime,
+  .btn-glass-lime-active {
+    background-color: #103A08;
+  }
+  .btn-glass-lime-subtle {
+    background-color: #0E160D;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .nav-glass,
+  .btn-glass-lime,
+  .btn-glass-lime-active,
+  .btn-glass-lime-subtle {
+    border-width: 2px;
+    border-color: #39FF14;
+  }
+}
+
+/* Custom scrollbar for smoked obsidian CAD theme */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #050607;
+}
+::-webkit-scrollbar-thumb {
+  background: #1D2126;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2B3139;
+}
