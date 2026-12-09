@@ -24,6 +24,7 @@ export const sandMorphVertexShader = /* glsl */ `
   varying float vFlight;
   varying float vSeed;
   varying float vRimBias;
+  varying float vGoldMix;
 
   // C2-continuous quintic easing for ultra-smooth departure and arrival
   float smootherstep(float edge0, float edge1, float x) {
@@ -119,6 +120,8 @@ export const sandMorphVertexShader = /* glsl */ `
     vSeed = aSeed.z;
     // Directional view-space balance for dual rim lighting (-X/+Y platinum key, +X/-Y neon counter rim)
     vRimBias = clamp(mvPosition.x * 0.55 - mvPosition.y * 0.25, -1.0, 1.0);
+    float srcGold = uSourceWeights.y * (1.0 - uUseCustomSrc);
+    vGoldMix = clamp(mix(srcGold, uTargetWeights.y, localMorph), 0.0, 1.0);
   }
 `;
 
@@ -130,6 +133,7 @@ export const sandMorphFragmentShader = /* glsl */ `
   varying float vFlight;
   varying float vSeed;
   varying float vRimBias;
+  varying float vGoldMix;
 
   void main() {
     vec2 uv = gl_PointCoord - vec2(0.5);
@@ -143,6 +147,7 @@ export const sandMorphFragmentShader = /* glsl */ `
 
     vec3 silverColor = vec3(0.824, 0.839, 0.863); // #D2D6DC brushed platinum
     vec3 neonGreen = vec3(0.224, 1.0, 0.078);     // #39FF14 pure electric neon green
+    vec3 pureGold = vec3(0.918, 0.745, 0.302);      // #EABE4D 22K brushed metallic gold
     vec3 crispWhite = vec3(0.961, 0.969, 0.961);  // #F5F7F5
 
     float shimmer = 0.5 + 0.5 * sin(uTime * 3.0 + vSeed * 25.0);
@@ -150,8 +155,10 @@ export const sandMorphFragmentShader = /* glsl */ `
     float leftRim = smoothstep(0.2, -0.95, vRimBias);
     float dynamicGreen = clamp(vColorMix + rightRim * 0.22 + vFlight * 0.14 * shimmer, 0.0, 1.0);
 
-    vec3 grainColor = mix(silverColor, neonGreen, dynamicGreen);
-    grainColor = mix(grainColor, crispWhite, (core * 0.22 * shimmer * (0.35 + vFlight * 0.65)) + leftRim * 0.18);
+    vec3 baseMetal = mix(silverColor, pureGold, vGoldMix);
+    float accentStrength = mix(dynamicGreen, dynamicGreen * 0.48, vGoldMix);
+    vec3 grainColor = mix(baseMetal, neonGreen, accentStrength);
+    grainColor = mix(grainColor, crispWhite, (core * 0.24 * shimmer * (0.35 + vFlight * 0.65)) + leftRim * 0.18);
 
     float finalAlpha = alphaShape * uOpacity * mix(0.88, 0.72, vFlight * 0.4);
     gl_FragColor = vec4(grainColor, finalAlpha);

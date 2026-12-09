@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
-export type MaterialRole = 'steel' | 'darkAlloy' | 'limeAccent';
+export type MaterialRole = 'steel' | 'darkAlloy' | 'limeAccent' | 'gold' | 'gem';
 
 export interface CadPartSpec {
   geometry: THREE.BufferGeometry;
@@ -23,6 +23,16 @@ export interface CadModelBlueprint {
 }
 
 function toCleanGeometry(raw: THREE.BufferGeometry): THREE.BufferGeometry {
+  // Compute averaged vertex normals before converting to non-indexed so curved surfaces stay smooth
+  if (!raw.getAttribute('normal')) {
+    raw.computeVertexNormals();
+  }
+  const nonIndexed = raw.index ? raw.toNonIndexed() : raw.clone();
+  nonIndexed.deleteAttribute('uv');
+  return nonIndexed;
+}
+
+function toFacetedGeometry(raw: THREE.BufferGeometry): THREE.BufferGeometry {
   const nonIndexed = raw.index ? raw.toNonIndexed() : raw.clone();
   nonIndexed.deleteAttribute('uv');
   nonIndexed.computeVertexNormals();
@@ -88,11 +98,11 @@ function createExtrudedSpurGearGeometry(
   const geo = new THREE.ExtrudeGeometry(shape, {
     depth: thickness,
     bevelEnabled: true,
-    bevelSegments: 2,
+    bevelSegments: 3,
     steps: 1,
     bevelSize: 0.018,
     bevelThickness: 0.018,
-    curveSegments: 16,
+    curveSegments: 24,
   });
   geo.translate(0, 0, -thickness / 2);
   return toCleanGeometry(geo);
@@ -196,87 +206,104 @@ function buildGearTrainModel(): CadPartSpec[] {
   return parts;
 }
 
-function buildArchitecturalModel(): CadPartSpec[] {
-  const parts: CadPartSpec[] = [];
+function buildGoldJewelleryModel(): CadPartSpec[] {
+  const rawParts: CadPartSpec[] = [];
 
-  // Stepped Foundation Plinth
-  const footing = toCleanGeometry(new THREE.BoxGeometry(2.9, 0.16, 2.2));
-  footing.translate(0, -1.24, 0);
-  parts.push({ geometry: footing, role: 'darkAlloy' });
+  // Primary Sculpted Gold Band (High-resolution smooth Cathedral Comfort-Fit Shank)
+  const mainBand = toCleanGeometry(new THREE.TorusGeometry(0.92, 0.138, 36, 108));
+  rawParts.push({ geometry: mainBand, role: 'gold' });
 
-  const plinth = toCleanGeometry(new THREE.BoxGeometry(2.55, 0.14, 1.85));
-  plinth.translate(0, -1.09, 0);
-  parts.push({ geometry: plinth, role: 'steel' });
-
-  // Structural Columns Grid (3 x 3)
-  const colXs = [-1.08, 0, 1.08];
-  const colZs = [-0.74, 0, 0.74];
-  colXs.forEach((x) => {
-    colZs.forEach((z) => {
-      if (x === 0 && z === 0) return; // open atrium core
-      const col = toCleanGeometry(new THREE.BoxGeometry(0.11, 1.95, 0.11));
-      col.translate(x, -0.04, z);
-      parts.push({ geometry: col, role: 'steel' });
-
-      // Base shoe collar
-      const shoe = toCleanGeometry(new THREE.BoxGeometry(0.18, 0.08, 0.18));
-      shoe.translate(x, -0.98, z);
-      parts.push({ geometry: shoe, role: 'limeAccent' });
-    });
+  // Smooth Rounded Outer Shoulder Flanges framing the stone channel
+  [-0.095, 0.095].forEach((zOff) => {
+    const flange = toCleanGeometry(new THREE.TorusGeometry(0.94, 0.038, 20, 96));
+    flange.translate(0, 0, zOff);
+    rawParts.push({ geometry: flange, role: 'gold' });
   });
 
-  // Ground Core Service Tower
-  const core = toCleanGeometry(new THREE.BoxGeometry(0.68, 2.15, 0.56));
-  core.translate(-0.55, 0.05, -0.35);
-  parts.push({ geometry: core, role: 'darkAlloy' });
+  // Inner Precision Comfort-Fit Bore Rim
+  const boreRim = toCleanGeometry(new THREE.TorusGeometry(0.79, 0.018, 16, 96));
+  rawParts.push({ geometry: boreRim, role: 'limeAccent' });
 
-  // Mid Cantilevered Floor Slab (Level 2)
-  const midSlab = toCleanGeometry(new THREE.BoxGeometry(2.65, 0.11, 1.9));
-  midSlab.translate(0.08, -0.26, 0.04);
-  parts.push({ geometry: midSlab, role: 'steel' });
-
-  // Level 2 Perimeter Edge Trim
-  const midTrim = toCleanGeometry(new THREE.BoxGeometry(2.7, 0.04, 1.94));
-  midTrim.translate(0.08, -0.21, 0.04);
-  parts.push({ geometry: midTrim, role: 'limeAccent' });
-
-  // Level 3 Offset Cantilevered Deck
-  const upperSlab = toCleanGeometry(new THREE.BoxGeometry(2.35, 0.11, 1.68));
-  upperSlab.translate(-0.1, 0.42, -0.06);
-  parts.push({ geometry: upperSlab, role: 'steel' });
-
-  // Diagonal Cross Bracing Struts on Front Facade
-  const braceA = toCleanGeometry(new THREE.BoxGeometry(0.065, 0.92, 0.065));
-  braceA.rotateZ(0.62);
-  braceA.translate(0.54, 0.08, 0.74);
-  parts.push({ geometry: braceA, role: 'limeAccent' });
-
-  const braceB = toCleanGeometry(new THREE.BoxGeometry(0.065, 0.92, 0.065));
-  braceB.rotateZ(-0.62);
-  braceB.translate(0.54, 0.08, 0.74);
-  parts.push({ geometry: braceB, role: 'limeAccent' });
-
-  // Sloped Architectural Roof Canopy + Rafters
-  const roofDeck = toCleanGeometry(new THREE.BoxGeometry(2.92, 0.12, 2.05));
-  roofDeck.rotateZ(-0.08);
-  roofDeck.translate(0.04, 1.06, 0);
-  parts.push({ geometry: roofDeck, role: 'steel' });
-
-  // Roof Longitudinal Beams / Rafters
-  [-0.74, 0, 0.74].forEach((z) => {
-    const beam = toCleanGeometry(new THREE.BoxGeometry(2.8, 0.12, 0.09));
-    beam.rotateZ(-0.08);
-    beam.translate(0.04, 0.96, z);
-    parts.push({ geometry: beam, role: 'darkAlloy' });
+  // Rounded Cathedral Shoulder Arches rising into the elevated crown gallery
+  [-1, 1].forEach((side) => {
+    const bridge = toCleanGeometry(new THREE.CapsuleGeometry(0.068, 0.36, 12, 24));
+    bridge.rotateZ(side * -(Math.PI / 2 - 0.44));
+    bridge.translate(side * 0.44, 0.96, 0);
+    rawParts.push({ geometry: bridge, role: 'gold' });
   });
 
-  // Roof Skylight Frame
-  const skylight = toCleanGeometry(new THREE.BoxGeometry(0.95, 0.14, 0.72));
-  skylight.rotateZ(-0.08);
-  skylight.translate(0.32, 1.15, 0.05);
-  parts.push({ geometry: skylight, role: 'limeAccent' });
+  // Smooth Gallery Under-Bezel Collar & Halo Setting Ring
+  const lowerGallery = toCleanGeometry(new THREE.TorusGeometry(0.32, 0.044, 20, 64));
+  lowerGallery.rotateX(Math.PI / 2);
+  lowerGallery.translate(0, 1.04, 0);
+  rawParts.push({ geometry: lowerGallery, role: 'gold' });
 
-  return parts;
+  const haloBezel = toCleanGeometry(new THREE.TorusGeometry(0.48, 0.048, 24, 72));
+  haloBezel.rotateX(Math.PI / 2);
+  haloBezel.translate(0, 1.24, 0);
+  rawParts.push({ geometry: haloBezel, role: 'gold' });
+
+  // Six Tapered Smooth Claw Prongs with polished Spherical Tips clasping the solitaire
+  for (let p = 0; p < 6; p++) {
+    const angle = (p / 6) * Math.PI * 2 + Math.PI / 6;
+    const radial = 0.34;
+    const prong = toCleanGeometry(new THREE.CylinderGeometry(0.028, 0.046, 0.44, 20));
+    prong.rotateZ(-0.18);
+    prong.rotateY(-angle);
+    prong.translate(Math.cos(angle) * radial, 1.24, Math.sin(angle) * radial);
+    rawParts.push({ geometry: prong, role: 'gold' });
+
+    const tipBead = toCleanGeometry(new THREE.SphereGeometry(0.038, 16, 12));
+    tipBead.translate(
+      Math.cos(angle) * (radial - 0.03),
+      1.45,
+      Math.sin(angle) * (radial - 0.03)
+    );
+    rawParts.push({ geometry: tipBead, role: 'gold' });
+  }
+
+  // Brilliant-Cut Center Solitaire Diamond Crown + Pavilion (crisp optical facets)
+  const pavilion = toFacetedGeometry(new THREE.CylinderGeometry(0.34, 0.02, 0.26, 16));
+  pavilion.translate(0, 1.18, 0);
+  rawParts.push({ geometry: pavilion, role: 'gem' });
+
+  const gemCrown = toFacetedGeometry(new THREE.CylinderGeometry(0.21, 0.34, 0.13, 16));
+  gemCrown.translate(0, 1.375, 0);
+  rawParts.push({ geometry: gemCrown, role: 'gem' });
+
+  // Twelve Halo Micro-Pave Accent Diamonds around upper bezel
+  for (let h = 0; h < 12; h++) {
+    const angle = (h / 12) * Math.PI * 2;
+    const haloStone = toFacetedGeometry(new THREE.OctahedronGeometry(0.052, 0));
+    haloStone.translate(Math.cos(angle) * 0.48, 1.28, Math.sin(angle) * 0.48);
+    rawParts.push({ geometry: haloStone, role: 'gem' });
+  }
+
+  // Ten Shoulder Channel-Set Pave Accent Stones along upper flanks
+  [-1, 1].forEach((side) => {
+    for (let s = 0; s < 5; s++) {
+      const deg = 24 + s * 10;
+      const rad = (deg * Math.PI) / 180;
+      const sinA = Math.sin(rad);
+      const cosA = Math.cos(rad);
+      const stoneR = 1.06;
+      const pave = toFacetedGeometry(new THREE.OctahedronGeometry(0.055, 0));
+      pave.translate(side * sinA * stoneR, cosA * stoneR, 0);
+      rawParts.push({ geometry: pave, role: 'gem' });
+    }
+  });
+
+  // Subtle Hero Presentation Tilt for optimal silhouette in turntable view
+  const tiltMatrix = new THREE.Matrix4()
+    .makeRotationY(0.34)
+    .multiply(new THREE.Matrix4().makeRotationX(-0.16));
+
+  return rawParts.map((part) => {
+    const geom = part.geometry.clone();
+    geom.applyMatrix4(tiltMatrix);
+    part.geometry.dispose();
+    return { ...part, geometry: geom };
+  });
 }
 
 function buildRoboticArmModel(): CadPartSpec[] {
@@ -525,7 +552,6 @@ function finalizeBlueprint(
     const g = part.geometry.clone();
     g.translate(-center.x, -center.y, -center.z);
     g.scale(normScale, normScale, normScale);
-    g.computeVertexNormals();
     return {
       ...part,
       geometry: g,
@@ -575,12 +601,12 @@ export function createCadModelBlueprints(): CadModelBlueprint[] {
       buildGearTrainModel()
     ),
     finalizeBlueprint(
-      'architecture',
+      'gold-jewellery',
       '02',
-      'Architectural Frame',
-      'CAD STRUCTURAL • STEEL TRUSS',
-      '3 LEVEL CANTILEVER',
-      buildArchitecturalModel()
+      'Gold Solitaire Halo Ring',
+      'CAD JEWELLERY • 6-PRONG CROWN',
+      '22K / PAVE PARAMETRIC SET',
+      buildGoldJewelleryModel()
     ),
     finalizeBlueprint(
       'robotic-arm',

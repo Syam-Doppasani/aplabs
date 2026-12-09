@@ -5,6 +5,7 @@ import {
   ProjectCategory,
   ProofMediaItem,
 } from './data/studioData';
+import { AboutSection } from './components/AboutSection';
 import {
   ContactIntakeView,
   FaqSectionView,
@@ -27,6 +28,7 @@ import { useLiquidBubbleEffects } from './utils/useLiquidBubbleEffects';
 
 const VALID_SECTIONS: NavSection[] = [
   'home',
+  'about',
   'projects',
   'standards',
   'faq',
@@ -121,6 +123,10 @@ export const App: React.FC = () => {
                 <TaglineRevealSection />
                 <ValuePillarsSection onNavigate={(s) => navigateTo(s)} />
               </>
+            )}
+
+            {activeSection === 'about' && (
+              <AboutSection onNavigate={(s) => navigateTo(s)} />
             )}
 
             {activeSection === 'projects' && (

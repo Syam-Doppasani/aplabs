@@ -103,7 +103,7 @@ export const FooterSection: React.FC<FooterSectionProps> = ({
           <div className="space-y-3 lg:col-span-2">
             <h3 className="title-4 font-semibold text-[#F8FAF8]">Navigation</h3>
             <ul className="space-y-2">
-              {(['home', 'projects', 'standards', 'faq', 'contact'] as NavSection[]).map(
+              {(['home', 'about', 'projects', 'standards', 'faq', 'contact'] as NavSection[]).map(
                 (sec) => (
                   <li key={sec}>
                     <button
@@ -221,17 +221,22 @@ export const FooterSection: React.FC<FooterSectionProps> = ({
                 </p>
               )}
             </form>
-            <p className="caption-5 text-[#A5B0AA]">
-              {STUDIO_PROFILE.email}
-              <br />
-              {STUDIO_PROFILE.whatsappDisplay}
-            </p>
+            <p className="caption-5 text-[#A5B0AA]">{STUDIO_PROFILE.email}</p>
+            <a
+              href={STUDIO_PROFILE.whatsappUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="button-xsm btn-interactive btn-glass-lime inline-flex items-center gap-2 rounded-full px-3.5 py-2"
+            >
+              <WhatsappLogo size={15} weight="bold" aria-hidden="true" />
+              <span>Chat on WhatsApp</span>
+            </a>
           </div>
         </div>
 
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/[0.08] pt-6 sm:flex-row sm:items-center">
           <p className="caption-4 text-[#A5B0AA]">
-            Acharya N Co ({STUDIO_PROFILE.formerName}) • Hyderabad, Telangana, India
+            Acharya N Co ({STUDIO_PROFILE.formerName}) • {STUDIO_PROFILE.location}
           </p>
           <p className="caption-4 font-mono text-[#A5B0AA]">
             ASME Y14.5 • ISO 2768 • DIN 6935
@@ -242,7 +247,7 @@ export const FooterSection: React.FC<FooterSectionProps> = ({
       {/* Full-Viewport Left-to-Right Extra-Bold Wide Brand Wordmark (Fluid across all devices) */}
       <div className="mt-10 w-full border-t border-white/[0.06] px-4 pt-6 sm:mt-12 sm:px-6 sm:pt-8 lg:px-10">
         <svg
-          viewBox="0 0 1200 108"
+          viewBox="0 0 1170 112"
           role="img"
           aria-label="Acharya N Co"
           className="block h-auto w-full select-none overflow-hidden"
@@ -253,34 +258,34 @@ export const FooterSection: React.FC<FooterSectionProps> = ({
             textAnchor="start"
             fontFamily="Syne, Space Grotesk, sans-serif"
             fontWeight="800"
-            fontSize="94"
+            fontSize="90"
             letterSpacing="4"
           >
             <tspan fill="#39FF14">A</tspan>
             <tspan fill="#868E8A">CHARYA</tspan>
           </text>
           <text
-            x="855"
+            x="852"
             y="88"
             textAnchor="middle"
             fontFamily="Syne, Space Grotesk, sans-serif"
             fontWeight="800"
-            fontSize="94"
-            fill="#E5B84B"
+            fontSize="90"
+            fill="#FFE600"
           >
             N
           </text>
           <text
-            x="1200"
+            x="1170"
             y="88"
             textAnchor="end"
             fontFamily="Syne, Space Grotesk, sans-serif"
             fontWeight="800"
-            fontSize="94"
+            fontSize="90"
             letterSpacing="4"
-            fill="#868E8A"
           >
-            CO
+            <tspan fill="#39FF14">C</tspan>
+            <tspan fill="#868E8A">O</tspan>
           </text>
         </svg>
       </div>

@@ -7,6 +7,7 @@ import {
   GearSix,
   Ruler,
   Star,
+  WhatsappLogo,
 } from '@phosphor-icons/react';
 import { CLIENT_SECTORS, STUDIO_PROFILE } from '../data/studioData';
 import { RevealSection } from './MotionPrimitives';
@@ -136,9 +137,9 @@ export const TelemetrySection: React.FC<TelemetrySectionProps> = ({
           </div>
 
           <p className="body-3 text-[#A5B0AA]">
-            Headquartered in Hyderabad and led by {STUDIO_PROFILE.lead}, our studio
-            serves hardware teams requiring strict GD&amp;T, zero interference
-            assemblies, and tooling verified solid packages.
+            Headquartered in {STUDIO_PROFILE.location} and led by {STUDIO_PROFILE.lead},
+            our studio serves hardware teams requiring strict GD&amp;T, zero
+            interference assemblies, and tooling verified solid packages.
           </p>
 
           <ul className="space-y-2">
@@ -165,13 +166,15 @@ export const TelemetrySection: React.FC<TelemetrySectionProps> = ({
               <ArrowRight size={16} weight="bold" aria-hidden="true" />
             </button>
 
-            <button
-              type="button"
-              onClick={() => onNavigate('contact')}
-              className="button-sm btn-interactive btn-glass-lime-subtle rounded-full px-4 py-2 text-center"
+            <a
+              href={STUDIO_PROFILE.whatsappUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="button-sm btn-interactive btn-glass-lime-subtle inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-center"
             >
-              Start brief ({STUDIO_PROFILE.whatsappDisplay})
-            </button>
+              <WhatsappLogo size={16} weight="bold" aria-hidden="true" />
+              <span>Chat on WhatsApp</span>
+            </a>
           </div>
         </div>
       </div>

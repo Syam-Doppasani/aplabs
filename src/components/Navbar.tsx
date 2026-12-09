@@ -2,7 +2,7 @@ import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ArrowUpRight, List, X } from '@phosphor-icons/react';
 import { STUDIO_PROFILE } from '../data/studioData';
 
-export type NavSection = 'home' | 'projects' | 'standards' | 'faq' | 'contact';
+export type NavSection = 'home' | 'about' | 'projects' | 'standards' | 'faq' | 'contact';
 
 interface NavbarProps {
   activeSection: NavSection;
@@ -11,6 +11,7 @@ interface NavbarProps {
 
 const NAV_LINKS: Array<{ id: NavSection; label: string }> = [
   { id: 'home', label: 'Home' },
+  { id: 'about', label: 'About' },
   { id: 'projects', label: 'Projects' },
   { id: 'standards', label: 'Standards' },
   { id: 'faq', label: 'FAQ' },
@@ -82,17 +83,17 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavigate }) => 
 
   return (
     <>
-      <header className="sticky top-4 z-50 mx-auto max-w-6xl px-3 sm:px-4">
+      <header className="sticky top-2.5 z-50 mx-auto max-w-6xl px-3 sm:top-4 sm:px-4">
         <nav
           aria-label="Primary navigation"
-          className="nav-glass flex items-center justify-between gap-3 rounded-full px-3 py-2 sm:gap-4 sm:px-4"
+          className="nav-glass flex items-center justify-between gap-2.5 rounded-full px-3 py-1.5 sm:gap-4 sm:px-4 sm:py-2"
         >
           <button
             type="button"
             onClick={() => handleSelect('home')}
-            className="flex shrink-0 items-center gap-3 rounded-full pr-2 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#39FF14]"
+            className="flex shrink-0 items-center gap-2 rounded-full pr-1.5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#39FF14] sm:gap-3 sm:pr-2"
           >
-            <div className="flex h-8 w-8 items-center justify-center overflow-hidden rounded-full border border-white/[0.14] bg-[#050607]">
+            <div className="flex h-7 w-7 items-center justify-center overflow-hidden rounded-full border border-white/[0.14] bg-[#050607] sm:h-8 sm:w-8">
               <img
                 src={STUDIO_PROFILE.logos.medallion}
                 alt="Acharya N Co crest"
@@ -100,7 +101,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavigate }) => 
               />
             </div>
             <div className="flex items-baseline gap-1.5">
-              <span className="title-4 font-semibold tracking-wide text-[#F8FAF8]">
+              <span className="caption-1 font-semibold tracking-wide text-[#F8FAF8] sm:title-4">
                 ACHARYA N CO
               </span>
               <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#39FF14]" />
@@ -162,16 +163,16 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavigate }) => 
               aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={mobileOpen}
               onClick={() => setMobileOpen((prev) => !prev)}
-              className="btn-interactive btn-glass-lime-subtle inline-flex h-10 w-10 items-center justify-center rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#39FF14] md:hidden"
+              className="btn-interactive btn-glass-lime-subtle inline-flex h-8 w-8 items-center justify-center rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#39FF14] sm:h-9 sm:w-9 md:hidden"
             >
               <span
                 className="transition-transform duration-500 ease-weighted"
                 style={{ transform: mobileOpen ? 'rotate(90deg)' : 'rotate(0deg)' }}
               >
                 {mobileOpen ? (
-                  <X size={20} weight="bold" aria-hidden="true" />
+                  <X size={17} weight="bold" aria-hidden="true" />
                 ) : (
-                  <List size={20} weight="bold" aria-hidden="true" />
+                  <List size={17} weight="bold" aria-hidden="true" />
                 )}
               </span>
             </button>
@@ -179,18 +180,18 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavigate }) => 
         </nav>
       </header>
 
-      {/* Full height glassmorphic mobile drawer */}
+      {/* Slimmer glassmorphic mobile drawer */}
       <div
         aria-hidden={!mobileOpen}
-        className={`fixed inset-0 z-40 flex flex-col justify-between overflow-y-auto border-t border-white/[0.08] bg-[#050607]/85 px-6 pt-24 pb-8 backdrop-blur-2xl transition-opacity duration-500 ease-weighted md:hidden ${
+        className={`fixed inset-0 z-40 flex flex-col justify-between overflow-y-auto border-t border-white/[0.08] bg-[#050607]/85 px-4 pt-18 pb-6 backdrop-blur-2xl transition-opacity duration-500 ease-weighted md:hidden ${
           mobileOpen ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'
         }`}
       >
-        <ul className="flex flex-col gap-3">
+        <ul className="flex flex-col gap-1.5">
           {[...NAV_LINKS, { id: 'contact' as NavSection, label: 'Contact' }].map(
             (item, idx) => {
               const isActive = activeSection === item.id;
-              const delayMs = Math.min(idx * 60, 360);
+              const delayMs = Math.min(idx * 50, 300);
               return (
                 <li
                   key={item.id}
@@ -198,14 +199,14 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavigate }) => 
                     transitionDelay: mobileOpen ? `${delayMs}ms` : '0ms',
                   }}
                   className={`transition-all duration-500 ease-weighted ${
-                    mobileOpen ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'
+                    mobileOpen ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
                   }`}
                 >
                   <button
                     type="button"
                     onClick={() => handleSelect(item.id)}
                     aria-current={isActive ? 'page' : undefined}
-                    className={`heading-4 block w-full rounded-full px-5 py-3 text-left ${
+                    className={`title-3 block w-full rounded-full px-4 py-2 text-left ${
                       isActive
                         ? 'btn-glass-lime-active text-[#FFFFFF]'
                         : 'btn-glass-lime-subtle text-[#D2D8D5]'
@@ -219,15 +220,15 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavigate }) => 
           )}
         </ul>
 
-        <div className="space-y-4 border-t border-white/[0.08] pt-6">
-          <p className="caption-2 text-[#A5B0AA]">{STUDIO_PROFILE.thesis}</p>
+        <div className="space-y-3 border-t border-white/[0.08] pt-4">
+          <p className="caption-3 text-[#A5B0AA]">{STUDIO_PROFILE.thesis}</p>
           <button
             type="button"
             onClick={() => handleSelect('contact')}
-            className="button-md btn-interactive btn-glass-lime flex w-full items-center justify-center gap-2 rounded-full px-4 py-3"
+            className="button-sm btn-interactive btn-glass-lime flex w-full items-center justify-center gap-2 rounded-full px-4 py-2.5"
           >
             <span>Request CAD quote</span>
-            <ArrowUpRight size={18} weight="bold" aria-hidden="true" />
+            <ArrowUpRight size={16} weight="bold" aria-hidden="true" />
           </button>
         </div>
       </div>

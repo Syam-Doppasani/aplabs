@@ -234,7 +234,7 @@ export const ContactIntakeView: React.FC<ContactIntakeProps> = ({
   };
 
   const whatsappHref = composedSummary
-    ? `${STUDIO_PROFILE.whatsappUrl}?text=${encodeURIComponent(composedSummary)}`
+    ? `${STUDIO_PROFILE.whatsappBaseUrl}?text=${encodeURIComponent(composedSummary)}`
     : STUDIO_PROFILE.whatsappUrl;
 
   const mailtoHref = composedSummary
@@ -261,6 +261,24 @@ export const ContactIntakeView: React.FC<ContactIntakeProps> = ({
                 below and dispatch directly to {STUDIO_PROFILE.lead} via WhatsApp or
                 email.
               </p>
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <a
+                  href={STUDIO_PROFILE.whatsappUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="button-sm btn-interactive btn-glass-lime inline-flex items-center gap-2 rounded-full px-4 py-2"
+                >
+                  <WhatsappLogo size={17} weight="bold" aria-hidden="true" />
+                  <span>Chat on WhatsApp</span>
+                </a>
+                <a
+                  href={`mailto:${STUDIO_PROFILE.email}`}
+                  className="button-sm btn-interactive btn-glass-lime-subtle inline-flex items-center gap-2 rounded-full px-4 py-2"
+                >
+                  <EnvelopeSimple size={16} weight="bold" aria-hidden="true" />
+                  <span>{STUDIO_PROFILE.email}</span>
+                </a>
+              </div>
             </div>
 
             <div className="space-y-4">

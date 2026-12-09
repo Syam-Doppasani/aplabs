@@ -282,6 +282,7 @@ const SandMorphStage: React.FC<SandMorphStageProps> = ({
 }) => {
   const { gl, pointer } = useThree();
   const rootGroupRef = useRef<THREE.Group | null>(null);
+  const pointsRef = useRef<THREE.Points | null>(null);
   const solidGroupRefs = useRef<Array<THREE.Group | null>>([]);
   const wireRefs = useRef<Array<THREE.LineSegments | null>>([]);
   const scanRingRef = useRef<THREE.Mesh | null>(null);
@@ -326,6 +327,24 @@ const SandMorphStage: React.FC<SandMorphStageProps> = ({
       side: THREE.DoubleSide,
       clippingPlanes: [scanPlane],
     });
+    const gold = new THREE.MeshStandardMaterial({
+      color: '#E5B84B',
+      emissive: '#3B2704',
+      emissiveIntensity: 0.2,
+      metalness: 0.94,
+      roughness: 0.16,
+      side: THREE.DoubleSide,
+      clippingPlanes: [scanPlane],
+    });
+    const gem = new THREE.MeshStandardMaterial({
+      color: '#F5F8F6',
+      emissive: '#162814',
+      emissiveIntensity: 0.24,
+      metalness: 0.22,
+      roughness: 0.06,
+      side: THREE.DoubleSide,
+      clippingPlanes: [scanPlane],
+    });
     const wire = new THREE.LineBasicMaterial({
       color: '#39FF14',
       transparent: true,
@@ -339,7 +358,7 @@ const SandMorphStage: React.FC<SandMorphStageProps> = ({
       side: THREE.DoubleSide,
       depthWrite: false,
     });
-    return { steel, darkAlloy, limeAccent, wire, scanRingMat };
+    return { steel, darkAlloy, limeAccent, gold, gem, wire, scanRingMat };
   }, [scanPlane]);
 
   // Mutable animation scalars driven directly by GSAP
@@ -362,6 +381,8 @@ const SandMorphStage: React.FC<SandMorphStageProps> = ({
       materials.steel.dispose();
       materials.darkAlloy.dispose();
       materials.limeAccent.dispose();
+      materials.gold.dispose();
+      materials.gem.dispose();
       materials.wire.dispose();
       materials.scanRingMat.dispose();
     };
@@ -385,8 +406,8 @@ const SandMorphStage: React.FC<SandMorphStageProps> = ({
       s.activeIndex = startIndex;
       s.morph = 0;
       s.cloud = 0;
-      s.particleOpacity = 0.22;
-      s.wireOpacity = 0.3;
+      s.particleOpacity = 0;
+      s.wireOpacity = 0;
       s.scanY = SCAN_MAX;
       s.ringOpacity = 0;
       particleMat.uniforms.uUseCustomSrc.value = 0;
@@ -432,8 +453,8 @@ const SandMorphStage: React.FC<SandMorphStageProps> = ({
         s,
         {
           scanY: SCAN_MAX,
-          particleOpacity: 0.14,
-          wireOpacity: 0.18,
+          particleOpacity: 0,
+          wireOpacity: 0,
           duration: 0.95,
           ease: 'power2.inOut',
         },
@@ -550,8 +571,8 @@ const SandMorphStage: React.FC<SandMorphStageProps> = ({
       s,
       {
         scanY: SCAN_MAX,
-        particleOpacity: 0.14,
-        wireOpacity: 0.18,
+        particleOpacity: 0,
+        wireOpacity: 0,
         duration: 0.85,
         ease: 'power2.inOut',
       },
@@ -686,8 +707,8 @@ const SandMorphStage: React.FC<SandMorphStageProps> = ({
       s,
       {
         scanY: SCAN_MAX,
-        particleOpacity: 0.14,
-        wireOpacity: 0.18,
+        particleOpacity: 0,
+        wireOpacity: 0,
         duration: 0.7,
         ease: 'power2.inOut',
       },
@@ -707,10 +728,14 @@ const SandMorphStage: React.FC<SandMorphStageProps> = ({
     particleMat.uniforms.uReverseStagger.value = s.reverseStagger;
     particleMat.uniforms.uOpacity.value = s.particleOpacity;
 
-    // Update horizontal scan clipping plane & scanner ring
+    // Update horizontal scan clipping plane, scanner ring & hide points cleanly once transformed
     scanPlane.constant = s.scanY;
     materials.wire.opacity = s.wireOpacity;
     materials.scanRingMat.opacity = s.ringOpacity;
+
+    if (pointsRef.current) {
+      pointsRef.current.visible = s.particleOpacity > 0.004;
+    }
 
     if (scanRingRef.current) {
       scanRingRef.current.position.y = s.scanY;
@@ -769,7 +794,12 @@ const SandMorphStage: React.FC<SandMorphStageProps> = ({
   return (
     <>
       <group ref={rootGroupRef} position={[0, 0.08, 0]}>
-        <points geometry={particleGeo} material={particleMat} frustumCulled={false} />
+        <points
+          ref={pointsRef}
+          geometry={particleGeo}
+          material={particleMat}
+          frustumCulled={false}
+        />
 
         {blueprints.map((bp, bpIdx) => (
           <React.Fragment key={bp.id}>
@@ -781,11 +811,15 @@ const SandMorphStage: React.FC<SandMorphStageProps> = ({
             >
               {bp.parts.map((part, pIdx) => {
                 const mat =
-                  part.role === 'limeAccent'
-                    ? materials.limeAccent
-                    : part.role === 'darkAlloy'
-                      ? materials.darkAlloy
-                      : materials.steel;
+                  part.role === 'gold'
+                    ? materials.gold
+                    : part.role === 'gem'
+                      ? materials.gem
+                      : part.role === 'limeAccent'
+                        ? materials.limeAccent
+                        : part.role === 'darkAlloy'
+                          ? materials.darkAlloy
+                          : materials.steel;
 
                 if (part.pivot && part.spinAxis) {
                   const [px, py, pz] = part.pivot;

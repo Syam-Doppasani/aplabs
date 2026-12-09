@@ -26,7 +26,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
           <div className="flex items-center gap-2">
             <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#39FF14]" />
             <p className="caption-3 font-mono text-[#A5B0AA]">
-              HYDERABAD • CSWP &amp; CREO 12 STUDIO
+              BENGALURU • CSWP &amp; CREO 12 STUDIO
             </p>
           </div>
 

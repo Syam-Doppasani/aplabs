@@ -47,6 +47,9 @@ export interface FaqItem {
   answer: string;
 }
 
+const WHATSAPP_WELCOME_MESSAGE =
+  'Hello Acharya N Co, I would like to discuss a 3D CAD / mechanical engineering project.';
+
 export const STUDIO_PROFILE = {
   name: 'Acharya N Co',
   displayMark: 'ACHARYA & CO.',
@@ -54,10 +57,18 @@ export const STUDIO_PROFILE = {
   tagline: 'Design | Engineer | Deliver',
   thesis: 'Every component has a purpose. Every tolerance matters.',
   lead: 'K. Acharya',
+  founder: {
+    name: 'K. Acharya',
+    role: 'Founder & Principal Mechanical CAD Engineer',
+    photo: '/assets/founder-image.png',
+  },
   email: 'kacharya1903@gmail.com',
-  whatsappDisplay: '+91 9160512832',
-  whatsappUrl: 'https://wa.me/919160512832',
-  location: 'Hyderabad, Telangana, India',
+  whatsappBaseUrl: 'https://wa.me/919160512832',
+  whatsappWelcomeMessage: WHATSAPP_WELCOME_MESSAGE,
+  whatsappUrl: `https://wa.me/919160512832?text=${encodeURIComponent(
+    WHATSAPP_WELCOME_MESSAGE
+  )}`,
+  location: 'Bengaluru, Karnataka, India',
   experience: '5+ Years',
   certifications: [
     'Certified SolidWorks Professional (CSWP)',
@@ -627,7 +638,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: 'What files are included in the final deliverables package?',
     answer:
-      'Every project closes with native parametric part and assembly files, neutral STEP AP242 and Parasolid (.x_t) or IGES solids, high density binary STL or 3MF for additive builds, dimensioned 2D PDF and DXF manufacturing prints, and a structured BOM.',
+      'Every project closes with native parametric part and assembly files, neutral STEP AP 203 and Parasolid (.x_t) or IGES solids, high density binary STL or 3MF for additive builds, dimensioned 2D PDF and DXF manufacturing prints, and a structured BOM.',
   },
   {
     question: 'How do you prepare models for sheet metal fabrication and 3D printing?',
@@ -637,6 +648,6 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: 'How does project consultation and quoting work?',
     answer:
-      'Acharya N Co operates a direct, asynchronous engineering workflow led by K. Acharya in Hyderabad. Send your brief or drawings via WhatsApp (+91 9160512832) or email (kacharya1903@gmail.com) using the project intake form below.',
+      'Acharya N Co operates a direct, asynchronous engineering workflow led by K. Acharya in Bengaluru, Karnataka, India. Send your brief or drawings directly via our WhatsApp chat button or email (kacharya1903@gmail.com) using the project intake form below.',
   },
 ];
